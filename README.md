@@ -2,6 +2,8 @@
 
 A functional chat interface built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS** as part of the Metawurks Internship Programme — Task 1.
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/divyashreeh15/chat-bot-task)
+
 ## Project Description
 
 This application provides a clean, responsive chat UI that mimics the look and feel of a real AI chatbot. It uses a **mock backend** (a Next.js API route) to simulate AI responses with a realistic thinking delay. The architecture is designed to be a drop-in foundation for integrating real AI agents and RAG capabilities later.
@@ -49,8 +51,8 @@ chat-ui/
 
 ```bash
 # Clone the repository
-git clone <your-repo-url>
-cd chat-ui
+git clone https://github.com/divyashreeh15/chat-bot-task.git
+cd chat-bot-task
 
 # Install dependencies
 npm install
@@ -63,7 +65,30 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Deployed Application
 
-> **Live URL:** _Add your Vercel URL here after deployment_
+> **Live URL:** _https://chat-bot-task.vercel.app_ _(update after first deploy)_
+
+## Deploying to Vercel
+
+This project is configured for zero-config deployment on Vercel. Every push to the `main` branch triggers an automatic re-deploy.
+
+### Steps
+
+1. Go to [vercel.com](https://vercel.com) and sign in with your GitHub account.
+2. Click **"Add New Project"**.
+3. Import the **`divyashreeh15/chat-bot-task`** repository.
+4. Leave all settings at their defaults — Vercel auto-detects Next.js.
+5. Click **"Deploy"**.
+
+That's it. Vercel will build and host the app, and give you a live HTTPS URL.
+
+### Automatic deployments
+
+| Branch | Action |
+|---|---|
+| `main` | Production deploy |
+| Any other branch | Preview deploy (separate URL) |
+
+No environment variables are needed for this mock version.
 
 ## How It Works
 
@@ -95,40 +120,7 @@ Returns HTTP 400 if the message is empty, HTTP 500 on server errors.
 
 | Challenge | Solution |
 |---|---|
-| Auto-scroll on new message | Used `useEffect` watching `messages` + `isLoading`, calls `scrollIntoView` via a ref attached to a sentinel `div` |
+| Auto-scroll on new message | Used `useEffect` watching `messages` + `isLoading`, calls `scrollIntoView` via a ref on a sentinel `div` |
 | Textarea auto-resize | Set `height: auto` then `height: scrollHeight` on every input event, capped at 160 px |
 | Keeping input cleared after send | Reset state to `""` inside `handleSend` before the async call completes |
 | Type-safe API response | Cast `response.json()` to `{ message?: string; error?: string }` to avoid implicit `any` |
-
-
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
